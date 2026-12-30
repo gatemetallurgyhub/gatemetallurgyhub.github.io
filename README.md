@@ -14,10 +14,6 @@ A static study site for the GATE Metallurgical Engineering paper, ready to host 
 - **Notes** for every syllabus section and an interactive iron–carbon diagram.
 - **Accounts** (sign up, sign in, sign out, password reset) through Supabase. Without accounts set up, the site still works and keeps progress in the browser.
 
-## Credits
-
-Prepared with the help of Claude Duet, Anthropic's assistant.
-
 ## Files
 
 | Path | What it is |
