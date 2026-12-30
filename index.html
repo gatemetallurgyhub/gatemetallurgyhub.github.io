@@ -437,6 +437,10 @@ nav a[aria-current]{background:var(--blue);color:#fff}
 .solwm::after{content:"";position:absolute;inset:0;background-image:var(--wm,none);background-repeat:repeat;pointer-events:none}
 .lockmsg{font-style:italic}
 .mockset{margin-bottom:24px}.mockset .btns .btn{margin:4px 6px 4px 0}
+.nat .calc-open{margin-left:8px;padding:6px 12px;font-size:14px;vertical-align:middle}
+.calc-fab{position:fixed;right:16px;bottom:16px;z-index:40;background:#e4561c;color:#fff;border:0;border-radius:22px;padding:10px 16px;font:inherit;font-weight:bold;box-shadow:0 4px 14px #0004;cursor:pointer}
+body.testing .calc-fab{display:none}
+@media print{.calc-fab{display:none}}
 
 .tabs{display:flex;gap:6px;margin:8px 0 14px}
 .tabs button{background:var(--panel);color:var(--ink);border:2px solid var(--line);min-height:44px;padding:0 16px;border-radius:8px;font-weight:600}
@@ -656,15 +660,6 @@ footer .copy a{color:inherit;text-decoration:underline}
     </div>
     <div id="t-over" class="cbt-over" hidden><div class="cbt-ovbox" role="dialog" aria-modal="true" aria-labelledby="t-ovh"><h2 id="t-ovh"></h2><div id="t-ovbody"></div><p class="btns" id="t-ovbtns"></p></div></div>
   </div>
-  <div class="gcalc" id="calc" role="dialog" aria-label="Scientific Calculator" hidden>
-    <div class="gc-title" id="gc-drag"><span>Scientific Calculator</span><span class="gc-tb"><button type="button" class="gc-help" id="gc-help">Help</button><button type="button" id="gc-min" aria-label="Minimise">&#8212;</button><button type="button" id="gc-x" aria-label="Close">&#10005;</button></span></div>
-    <div class="gc-body" id="gc-body">
-      <input class="gc-exp" id="gc-exp" readonly aria-label="Expression">
-      <input class="gc-res" id="gc-res" readonly aria-label="Result" value="0">
-      <div class="gc-grid" id="gc-keys"></div>
-      <div class="gc-helptext" id="gc-ht" hidden></div>
-    </div>
-  </div>
 </section>
 
 <section id="v-result" data-v hidden>
@@ -817,6 +812,16 @@ footer .copy a{color:inherit;text-decoration:underline}
   <p class="credit copy">© 2026 Gate Metallurgy Hub. All rights reserved. Solutions and notes may not be copied or republished without written permission. <a href="#terms">Terms of use</a></p>
 </div></footer>
 
+  <div class="gcalc" id="calc" role="dialog" aria-label="Scientific Calculator" hidden>
+    <div class="gc-title" id="gc-drag"><span>Scientific Calculator</span><span class="gc-tb"><button type="button" class="gc-help" id="gc-help">Help</button><button type="button" id="gc-min" aria-label="Minimise">&#8212;</button><button type="button" id="gc-x" aria-label="Close">&#10005;</button></span></div>
+    <div class="gc-body" id="gc-body">
+      <input class="gc-exp" id="gc-exp" readonly aria-label="Expression">
+      <input class="gc-res" id="gc-res" readonly aria-label="Result" value="0">
+      <div class="gc-grid" id="gc-keys"></div>
+      <div class="gc-helptext" id="gc-ht" hidden></div>
+    </div>
+  </div>
+<button type="button" class="calc-fab" id="calc-fab" aria-label="Open the scientific calculator">Calculator</button>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script>
@@ -1132,7 +1137,7 @@ function qHead(q,showYear){
 function qBody(q,pre,name,dis){
   let h=(q.common?'<div class="common">'+q.common+'</div>':'')+'<div class="qt">'+q.q+'</div>'+(q.figure?'<img class="fig" src="'+esc(q.figure)+'" alt="Figure for '+esc(q.no)+', GATE '+q.year+'" loading="lazy">':'');
   if(q.options&&(q.type==='mcq'||q.type==='msq'||q.type==='match'))h+='<div class="opts">'+q.options.map((o,j)=>'<label id="'+pre+'lb-'+j+'"><input type="'+(q.type==='msq'?'checkbox':'radio')+'" name="'+name+'" value="'+LET[j]+'"'+(dis?' disabled':'')+'><span>('+LET[j]+') '+o+'</span></label>').join('')+'</div>';
-  else if(q.type==='nat')h+='<div class="nat"><label for="'+pre+'in">Your answer'+((q.answer&&q.answer.unit)||q.unit?' ('+esc((q.answer&&q.answer.unit)||q.unit)+')':'')+'</label><input id="'+pre+'in" inputmode="decimal" autocomplete="off"'+(dis?' disabled':'')+'></div>';
+  else if(q.type==='nat')h+='<div class="nat"><label for="'+pre+'in">Your answer'+((q.answer&&q.answer.unit)||q.unit?' ('+esc((q.answer&&q.answer.unit)||q.unit)+')':'')+'</label><input id="'+pre+'in" inputmode="decimal" autocomplete="off"'+(dis?' disabled':'')+'>'+(dis?'':'<button type="button" class="btn alt calc-open">Calculator</button>')+'</div>';
   return h;
 }
 function qCard(q,o){
@@ -1549,7 +1554,8 @@ $('gc-keys').innerHTML=GCK.map((b,i)=>b[0]==='_deg'?'<span class="gc-mode"><labe
 $('gc-keys').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b)gcKey(+b.dataset.ck)});
 $('calc').addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const m={'Enter':'=','=':'=','Backspace':'←','Escape':'C','*':'*','/':'/','+':'+','-':'-','(':'(',')':')','.':'.','^':'x<sup>y</sup>','!':'n!'};
   const lab=/^[0-9]$/.test(e.key)?e.key:m[e.key];if(!lab)return;const i=GCK.findIndex(b=>b[0]===lab);if(i<0)return;e.preventDefault();gcKey(i)});
-$('t-calc').addEventListener('click',()=>{const c=$('calc');c.hidden=!c.hidden;if(!c.hidden){$('gc-body').hidden=false;gcShow();c.focus()}});
+function calcToggle(open){const c=$('calc');c.hidden=open===true?false:!c.hidden;if(!c.hidden){$('gc-body').hidden=false;gcShow();c.focus()}}
+$('t-calc').addEventListener('click',()=>calcToggle());$('calc-fab').addEventListener('click',()=>calcToggle());document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.calc-open'))calcToggle(true)});
 $('gc-x').addEventListener('click',()=>{$('calc').hidden=true});
 $('gc-min').addEventListener('click',()=>{$('gc-body').hidden=!$('gc-body').hidden});
 $('gc-help').addEventListener('click',()=>{const h=$('gc-ht');h.hidden=!h.hidden;h.innerHTML='<p>Build the whole expression, then press <b>=</b>. The top line shows the expression and the lower line the result.</p><p>Function keys such as sin, ln, sqrt, x², n! and 1/x act on the number or bracket just entered (30 then sin gives sin(30)). Pressed before a number, sin, ln, sqrt and the other named functions open a bracket for you to fill.</p><p><b>Exp</b> enters a power of ten (2 Exp 3 is 2000). <b>mod</b>, <b>log<sub>y</sub>x</b> (x logbase y) and <b><sup>y</sup>√x</b> (x yroot y) go between two numbers. <b>Deg</b>/<b>Rad</b> sets the angle unit for trigonometric functions. MS stores the result, M+ and M− add to or subtract from memory, MR recalls it and MC clears it.</p>'});
