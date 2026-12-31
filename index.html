@@ -2,9 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-YarzZ2WuOttMabRhXYqdIko2DyuwnCS8mrm68HlBCek='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://edjhorbtckrniayqvxlc.supabase.co wss://edjhorbtckrniayqvxlc.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<link rel="canonical" href="https://gatemetallurgyhub.github.io/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Gate Metallurgy Hub">
+<meta property="og:title" content="Gate Metallurgy Hub: GATE Metallurgy (MT) papers, solutions and mock tests">
+<meta property="og:description" content="Free GATE Metallurgical Engineering (MT) preparation: all previous-year question papers 1990–2026 with step-by-step solutions, topic-wise practice, GATE 2027 full mock tests in the real exam pattern, and the GATE virtual calculator.">
+<meta property="og:url" content="https://gatemetallurgyhub.github.io/"><meta property="og:image" content="https://gatemetallurgyhub.github.io/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#e4561c">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Gate Metallurgy Hub", "alternateName": "GATE MT Hub", "url": "https://gatemetallurgyhub.github.io/", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "Gate Metallurgy Hub", "url": "https://gatemetallurgyhub.github.io/", "logo": "https://gatemetallurgyhub.github.io/icon-512.png", "description": "Free GATE Metallurgical Engineering (MT) preparation: all previous-year question papers 1990–2026 with step-by-step solutions, topic-wise practice, GATE 2027 full mock tests in the real exam pattern, and the GATE virtual calculator."}]</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gate Metallurgy Hub · GATE Metallurgy (MT) previous-year questions and mock tests</title>
-<meta name="description" content="GATE Metallurgical Engineering (MT) previous-year questions 1990–2023 with worked solutions, topic-wise practice, timed mock tests, progress tracking, exam analysis and formula labs.">
+<title>GATE Metallurgy (MT) previous-year papers 1990–2026 with solutions and GATE 2027 mock tests | Gate Metallurgy Hub</title>
+<meta name="description" content="Free GATE Metallurgical Engineering (MT) preparation: all previous-year question papers 1990–2026 with step-by-step solutions, topic-wise practice, GATE 2027 full mock tests in the real exam pattern, and the GATE virtual calculator.">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0c1424);
@@ -808,6 +823,7 @@ footer .copy a{color:inherit;text-decoration:underline}
 
 <footer class="band"><div class="wrap">
   <p>Questions are reproduced from the official GATE MT papers as printed, and every question has been solved for this site. Mistakes may be found, but they should be negligible. Progress and test results are kept in this browser, and in your account when you sign in. The site counts page visits (page, time and device type) to see how it is used.</p>
+  <p class="credit papers-links">Previous-year papers: <a href="papers/2026/">2026</a> <a href="papers/2025/">2025</a> <a href="papers/2024/">2024</a> <a href="papers/2023/">2023</a> <a href="papers/2022/">2022</a> <a href="papers/2021/">2021</a> <a href="papers/2020/">2020</a> <a href="papers/2019/">2019</a> <a href="papers/2018/">2018</a> <a href="papers/2017/">2017</a> <a href="papers/2016/">2016</a> <a href="papers/2015/">2015</a> <a href="papers/2014/">2014</a> <a href="papers/2013/">2013</a> <a href="papers/2012/">2012</a> <a href="papers/2011/">2011</a> <a href="papers/2010/">2010</a> <a href="papers/2009/">2009</a> <a href="papers/2008/">2008</a> <a href="papers/2007/">2007</a> <a href="papers/2006/">2006</a> <a href="papers/2005/">2005</a> <a href="papers/2004/">2004</a> <a href="papers/2003/">2003</a> <a href="papers/2002/">2002</a> <a href="papers/2001/">2001</a> <a href="papers/2000/">2000</a> <a href="papers/1999/">1999</a> <a href="papers/1998/">1998</a> <a href="papers/1997/">1997</a> <a href="papers/1996/">1996</a> <a href="papers/1995/">1995</a> <a href="papers/1994/">1994</a> <a href="papers/1993/">1993</a> <a href="papers/1992/">1992</a> <a href="papers/1991/">1991</a> <a href="papers/1990/">1990</a> · <a href="papers/">all papers</a></p>
   <p class="credit">Gate Metallurgy Hub</p>
   <p class="credit copy">© 2026 Gate Metallurgy Hub. All rights reserved. Solutions and notes may not be copied or republished without written permission. <a href="#terms">Terms of use</a></p>
 </div></footer>
@@ -1073,7 +1089,7 @@ function resetData(){for(const k in YD)delete YD[k];PRIV={};PALL=null}
 function getYear(y){if(!YD[y])YD[y]=Promise.all([fetch('data/'+y+'.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),authWait().then(()=>privYear(y))]).then(([d,p])=>{let lk=0;d.questions.forEach((q,i)=>{if(p&&p[q.id])Object.assign(q,p[q.id]);q.locked=!('solution' in q);if(q.locked)lk++;q.year=d.year;q.neg=d.neg||0;q.ks=d.keyStatus;q.ord=i;QM[q.id]=q});if(lk&&signedIn())throw new Error('solutions');return d}).catch(e=>{delete YD[y];throw e});return YD[y]}
 function getAll(){return authWait().then(()=>{privAll();return getIdx()}).then(ix=>Promise.all(ix.years.map(r=>getYear(r.year)).concat(getYear(MOCKY).catch(()=>({questions:[]}))))).then(ds=>ds.flatMap(d=>d.questions))}
 const MOCKY=2099,YLAB=q=>q.year===MOCKY?'Mock practice question':'<a href="#paper-'+q.year+'">GATE '+q.year+'</a>';
-const fail=el=>()=>{el.innerHTML='<p class="fb no">The question data did not load. Check your connection and <a href="javascript:location.reload()">reload the page</a>.</p>'};
+const fail=el=>()=>{el.innerHTML='<p class="fb no">The question data did not load. Check your connection and <a href="">reload the page</a>.</p>'};
 
 /* ---------- answers ---------- */
 const letter=a=>String(a).replace(/[^A-Za-z]/g,'').toUpperCase();
